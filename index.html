@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HfEE – Handwerks-Nachfolge | Exzellenz</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1A1A1A; 
+            --accent: #D97706; 
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --radius: 30px;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--white); color: var(--primary); line-height: 1.6; overflow-x: hidden; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* --- NAVIGATION --- */
+        header { 
+            padding: 20px 0; 
+            background: var(--white);
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-inner { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none; 
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+        }
+        .logo-sq { width: 32px; height: 32px; background: var(--primary); border-radius: 6px; }
+        
+        nav { display: flex; gap: 30px; }
+        nav a { 
+            text-decoration: none; 
+            color: var(--primary); 
+            font-weight: 700; 
+            font-size: 0.8rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -4px; left: 0;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after { width: 100%; }
+
+        .btn-header { 
+            background: var(--accent); 
+            color: white; 
+            padding: 12px 24px; 
+            border-radius: 10px; 
+            text-decoration: none; 
+            font-weight: 800; 
+            font-size: 0.85rem;
+            transition: transform 0.2s ease;
+        }
+        .btn-header:hover { transform: translateY(-2px); }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            padding: 120px 0; 
+            display: grid; 
+            grid-template-columns: 1.1fr 0.9fr; 
+            gap: 60px; 
+            align-items: center; 
+        }
+
+        .status-badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 10px; 
+            background: var(--primary); 
+            color: white; 
+            padding: 8px 16px; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            font-size: 0.7rem; 
+            margin-bottom: 30px; 
+        }
+        .status-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+
+        .hero h1 { 
+            font-size: clamp(3rem, 6vw, 5rem); 
+            line-height: 0.9; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: -2px; 
+            margin-bottom: 30px; 
+        }
+        .hero h1 span { 
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            color: var(--accent); 
+            text-transform: none; 
+            display: block; 
+            letter-spacing: 0;
+        }
+
+        .trust-bar { display: flex; gap: 15px; margin-bottom: 40px; }
+        .trust-item { 
+            background: var(--bg-light); 
+            padding: 8px 14px; 
+            border-radius: 6px; 
+            font-size: 0.65rem; 
+            font-weight: 800; 
+            color: #666; 
+            border: 1px solid #eee;
+        }
+
+        .hero-text { 
+            font-size: 1.1rem; 
+            color: #444; 
+            max-width: 500px; 
+            margin-bottom: 40px; 
+        }
+
+        .cta-group { display: flex; gap: 20px; }
+        .btn-main { 
+            background: var(--primary); 
+            color: white; 
+            padding: 18px 32px; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            font-weight: 800; 
+            transition: all 0.3s ease;
+        }
+        .btn-outline { 
+            border: 2px solid #ddd; 
+            color: var(--primary); 
+            padding: 18px 32px; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+        .btn-main:hover { background: var(--accent); transform: translateY(-3px); }
+        .btn-outline:hover { border-color: var(--primary); }
+
+        .hero-right { position: relative; }
+        .main-img { 
+            width: 100%; 
+            height: 600px; 
+            object-fit: cover; 
+            border-radius: 40px; 
+            box-shadow: var(--shadow); 
+        }
+
+        .badge { 
+            position: absolute; 
+            background: white; 
+            padding: 14px 22px; 
+            border-radius: 50px; 
+            box-shadow: var(--shadow); 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            font-weight: 800; 
+            font-size: 0.8rem; 
+            z-index: 10;
+        }
+        .b-top { top: 10%; left: -10%; }
+        .b-mid { top: 35%; right: -5%; }
+        .b-bottom { bottom: 15%; left: -5%; }
+
+        /* --- GENERELLE ABSTÄNDE --- */
+        section { padding: 350px 0; } 
+
+        /* --- VERKLEINERTES PADDING FÜR DIESE ZWEI SEKTIONEN --- */
+        #versprechen, #prozess { padding: 180px 0; }
+
+        h2 { 
+            font-size: clamp(2.5rem, 5vw, 4rem); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            line-height: 0.95; 
+            letter-spacing: -2px; 
+            margin-bottom: 60px; 
+        }
+        h2 span { 
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            color: var(--accent); 
+            text-transform: none; 
+            display: block; 
+            letter-spacing: 0;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Pillars / Promises */
+        .pillars { background: var(--bg-light); }
+        .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .pillar-card { 
+            background: var(--white); 
+            padding: 60px 40px; 
+            border-radius: var(--radius); 
+            transition: var(--transition); 
+            border: 1px solid transparent; 
+        }
+        .pillar-card:hover { border-color: var(--accent); transform: translateY(-10px); }
+        .pillar-card .num { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 3rem; 
+            color: var(--accent); 
+            font-weight: 900; 
+            margin-bottom: 20px; 
+            display: block; 
+        }
+        .pillar-card h3 { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; margin-bottom: 20px; }
+
+        .criteria-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .check-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+            padding: 25px 0; 
+            border-bottom: 1px solid #eee; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            font-size: 0.9rem; 
+        }
+        .check-item span { color: var(--accent); font-size: 1.5rem; }
+
+        .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .service-card { 
+            background: var(--bg-light); 
+            padding: 60px; 
+            border-radius: var(--radius); 
+            transition: var(--transition); 
+        }
+        .service-card:hover { background: var(--primary); color: white; }
+        .service-card h4 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; }
+        .service-card:hover h4 { color: var(--accent); }
+
+        .process { background: var(--primary); color: var(--white); }
+        .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px; }
+        .t-step { position: relative; }
+        .t-num { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 4rem; 
+            font-weight: 900; 
+            color: rgba(255,255,255,0.05); 
+            position: absolute; 
+            top: -40px; 
+            left: 0; 
+        }
+        .t-content { position: relative; z-index: 2; }
+        .t-content h4 { color: var(--accent); font-weight: 800; text-transform: uppercase; margin-bottom: 15px; }
+
+        /* --- ÜBER UNS: EDITORIAL STYLE --- */
+        .about-grid { 
+            display: grid; 
+            grid-template-columns: 400px 1fr; 
+            gap: 100px; 
+            align-items: center; 
+        }
+        
+        .image-frame {
+            position: relative;
+            width: 200px; 
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .image-frame::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            z-index: 1;
+        }
+
+        .about-img { 
+            width: 200px; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 20px; 
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .editorial-content {
+            border-left: 2px solid var(--accent);
+            padding-left: 60px;
+        }
+
+        .editorial-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .editorial-title {
+            font-size: 4.5rem;
+            line-height: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .editorial-title span {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 4rem;
+            color: var(--accent);
+            margin-top: 10px;
+        }
+
+        .editorial-text {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #444;
+            font-weight: 500;
+        }
+
+        /* --- KONTAKT --- */
+        .contact-box { background: var(--bg-light); padding: 80px; border-radius: var(--radius); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 10px; color: #666; }
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 15px; 
+            border: none; 
+            border-bottom: 2px solid #ddd; 
+            background: transparent; 
+            font-family: inherit; 
+            font-size: 1rem; 
+            outline: none; 
+            transition: var(--transition); 
+        }
+        .form-group input:focus { border-bottom-color: var(--accent); }
+        .btn-submit { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 20px 40px; 
+            border-radius: 12px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            transition: var(--transition); 
+        }
+        .btn-submit:hover { background: var(--accent); transform: scale(1.02); }
+
+        footer { padding: 120px 0 60px; background: var(--white); border-top: 1px solid #eee; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; margin-bottom: 20px; }
+        .footer-links h5 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { text-decoration: none; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--accent); }
+
+        @media (max-width: 1100px) {
+            .hero, .pillar-grid, .criteria-flex, .services-grid, .timeline, .about-grid, .contact-box, .footer-grid { 
+                grid-template-columns: 1fr; 
+                gap: 40px;
+            }
+            #versprechen, #prozess { padding: 80px 0; }
+            .hero-right { display: none; }
+            header .nav-inner { flex-direction: column; gap: 20px; }
+            nav { display: none; }
+            .cta-group, .trust-bar { justify-content: center; }
+            .editorial-content { padding-left: 20px; border-left: 4px solid var(--accent); }
+            .editorial-title { font-size: 3rem; }
+            .editorial-title span { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-sq"></div>
+                HfEE
+            </a>
+            <nav>
+                <a href="#versprechen">Versprechen</a>
+                <a href="#kriterien">Kriterien</a>
+                <a href="#prozess">Prozess</a>
+                <a href="#ueber">Lennart Werner</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+            <a href="#kontakt" class="btn-header">JETZT ERSTGESPRÄCH</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-left">
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    DIREKTINVESTOR – KEIN VERMITTLER
+                </div>
+
+                <h1>Handwerks Nachfolge <span>die begeistert.</span></h1>
+
+                <div class="trust-bar">
+                    <div class="trust-item">PARTNER DER ZDH</div>
+                    <div class="trust-item">GELISTET IN DUB</div>
+                    <div class="trust-item">HSG NACHFOLGE-MODELL</div>
+                </div>
+
+                <p class="hero-text">
+                    Wir übernehmen Ihren Betrieb im Bereich Erneuerbare Energien direkt, erhalten Ihr Lebenswerk und sichern Ihre Arbeitsplätze.
+                </p>
+
+                <div class="cta-group">
+                    <a href="#kontakt" class="btn-main">Angebot anfordern</a>
+                    <a href="#ueber" class="btn-outline">Über uns</a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&q=80&w=1000" class="main-img" alt="PV Anlage auf dem Dach">
+                
+                <div class="badge b-top">✓ LEBENSWERK ERHALTEN</div>
+                <div class="badge b-mid">⭐ ARBEITSPLATZ GARANTIE</div>
+                <div class="badge b-bottom">📍 HAMBURG & BUNDESWEIT</div>
+            </div>
+        </section>
+
+        <!-- PILLARS (PADDING VERKLEINERT) -->
+        <section id="versprechen" class="pillars">
+            <div class="container">
+                <h2 class="reveal">Unsere <span>Kernversprechen.</span></h2>
+                <div class="pillar-grid">
+                    <div class="pillar-card reveal">
+                        <span class="num">01</span>
+                        <h3>Wir erhalten Ihr Lebenswerk</h3>
+                        <p>Lokale Präsenz bleibt bestehen, Kunden werden nahtlos weiterversorgt. Wir ehren, was Sie aufgebaut haben.</p>
+                    </div>
+                    <div class="pillar-card reveal" style="transition-delay: 0.1s;">
+                        <span class="num">02</span>
+                        <h3>Wir erhalten & schaffen Jobs</h3>
+                        <p>Ihre Mitarbeiter sind die wertvollste Ressource. Wir bieten Sicherheit und langfristige Perspektiven.</p>
+                    </div>
+                    <div class="pillar-card reveal" style="transition-delay: 0.2s;">
+                        <span class="num">03</span>
+                        <h3>Professionelle Übergabe</h3>
+                        <p>Strukturiert, diskret und von Transaktionsspezialisten begleitet für eine rechtssichere Nachfolge.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITERIA -->
+        <section id="kriterien" class="container">
+            <div class="criteria-flex">
+                <div class="reveal">
+                    <h2>Passt Ihr <span>Unternehmen?</span></h2>
+                    <p class="hero-text">Wir suchen gezielt nach Betrieben, die das Fundament der Energiewende bilden.</p>
+                    <div style="margin-top: 40px;">
+                        <div class="check-item"><span>✔</span> 1 - 25 MIO. € UMSATZ</div>
+                        <div class="check-item"><span>✔</span> 10 - 100 MITARBEITER</div>
+                        <div class="check-item"><span>✔</span> PV, WÄRMEPUMPEN, E-MOBILITÄT</div>
+                        <div class="check-item"><span>✔</span> STABILE ERTRAGSLAGE</div>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=1000" class="main-img" style="height: 500px;" alt="Handwerk Detail">
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="container">
+            <h2 class="reveal">Unsere <span>Leistungen.</span></h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <h4>Nachfolgeregelung</h4>
+                    <p>Steuerlich optimierte und rechtlich sichere Vertragsgestaltung für Ihren Ruhestand.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h4>Finanzierung</h4>
+                    <p>Direkter Kapitalzugang durch unser Investorennetzwerk ohne Bankenumwege.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h4>Operative Übergabe</h4>
+                    <p>Bewährter Übergabeplan mit Experten aus Handwerk und Management.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h4>Digitalisierung</h4>
+                    <p>Modernisierung der Verwaltungsprozesse, um den Betrieb zukunftssicher aufzustellen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS (PADDING VERKLEINERT) -->
+        <section id="prozess" class="process">
+            <div class="container">
+                <h2 class="reveal">Der <span>Nachfolgeprozess.</span></h2>
+                <div class="timeline">
+                    <div class="t-step reveal">
+                        <span class="t-num">01</span>
+                        <div class="t-content">
+                            <h4>Erstkontakt</h4>
+                            <p>Vertraulicher Austausch über Ihre Vorstellungen.</p>
+                        </div>
+                    </div>
+                    <div class="t-step reveal" style="transition-delay: 0.1s;">
+                        <span class="t-num">02</span>
+                        <div class="t-content">
+                            <h4>Bewertung</h4>
+                            <p>Transparente Wertermittlung und Angebot.</p>
+                        </div>
+                    </div>
+                    <div class="t-step reveal" style="transition-delay: 0.2s;">
+                        <span class="t-num">03</span>
+                        <div class="t-content">
+                            <h4>Struktur</h4>
+                            <p>Rechtliche Ausarbeitung der Übergabe.</p>
+                        </div>
+                    </div>
+                    <div class="t-step reveal" style="transition-delay: 0.3s;">
+                        <span class="t-num">04</span>
+                        <div class="t-content">
+                            <h4>Stabübergabe</h4>
+                            <p>Würdevolle Fortführung Ihres Lebenswerks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÜBER UNS -->
+        <section id="ueber" class="container">
+            <div class="about-grid reveal">
+                <div class="image-frame">
+                    <img src="https://i.postimg.cc/7YC364FG/1621949856786.jpg" class="about-img" alt="Lennart Werner">
+                </div>
+                <div class="editorial-content">
+                    <span class="editorial-label">Geschäftsführung</span>
+                    <h2 class="editorial-title">
+                        LENNART
+                        <span>Werner</span>
+                    </h2>
+                    <p class="editorial-text">
+                        Als spezialisierter Investor kombiniert Lennart Werner jahrelange M&A-Expertise mit einer tiefen Wertschätzung für mittelständische Strukturen im Bereich der Erneuerbaren Energien. Sein Fokus liegt auf der unternehmerischen Fortführung, die das regionale Handwerk durch Kapital und Digitalisierung nachhaltig stärkt.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="kontakt" class="container">
+            <div class="contact-box reveal">
+                <div>
+                    <h2>Lassen Sie uns <span>sprechen.</span></h2>
+                    <p style="margin-bottom: 40px;">Diskretion ist unser höchstes Gebot. Ein Erstgespräch ist stets unverbindlich.</p>
+                    <p><strong>Zentrale Hamburg</strong><br>Boschstraße 17, 22761 Hamburg</p>
+                    <p style="margin-top: 20px;">📞 +49 40 307 175 89<br>✉️ kontakt@hfee.de</p>
+                </div>
+                <form>
+                    <div class="form-group"><label>Vollständiger Name</label><input type="text" required></div>
+                    <div class="form-group"><label>E-Mail Adresse</label><input type="email" required></div>
+                    <div class="form-group"><label>Nachricht</label><textarea rows="3"></textarea></div>
+                    <button type="submit" class="btn-submit">ANFRAGE ABSENDEN</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-title">HfEE GmbH</div>
+                    <p>Handwerk für Erneuerbare Energien.<br>Ihr direkter Investor für die Nachfolge.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>NAVIGATION</h5>
+                    <ul>
+                        <li><a href="#versprechen">Versprechen</a></li>
+                        <li><a href="#kriterien">Kriterien</a></li>
+                        <li><a href="#ueber">Über uns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>RECHTLICHES</h5>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li>Amtsgericht Hamburg | HRB 172129</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #eee; padding-top: 40px; font-size: 0.8rem; opacity: 0.5; display: flex; justify-content: space-between;">
+                <p>&copy; 2024 HfEE – Handwerk für Erneuerbare Energien GmbH.</p>
+                <p>Designed for Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
